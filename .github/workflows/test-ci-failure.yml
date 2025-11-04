@@ -1,0 +1,14 @@
+# .github/workflows/test-ci-failure.yml
+name: Test CI Failure
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  fail:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Intentional Failure
+        run: exit 1
